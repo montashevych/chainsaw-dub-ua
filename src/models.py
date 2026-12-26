@@ -65,6 +65,8 @@ VOICE_MODES: dict[str, str] = {
     "Edge TTS — Чоловічий Остап (онлайн)": "edge_male",
     "Edge TTS — Жіночий Поліна (онлайн)": "edge_female",
     "Google Gemini TTS (через API-ключ)": "gemini_tts",
+    "Azure AI Speech TTS (500 тис. символів/міс безкоштовно, ключ + регіон)": "azure_tts",
+    "Google Cloud TTS — WaveNet / Neural2 (1 млн символів/міс безкоштовно, API-ключ)": "gcloud_tts",
     "OpenAI TTS API (хмарний, 4 голоси, потрібен API-ключ)": "openai_tts",
     "ElevenLabs TTS API (хмарний, преміум якість, потрібен API-ключ)": "elevenlabs_tts",
 }
@@ -134,6 +136,24 @@ ELEVENLABS_TTS_VOICES = {
     "female": "EXAVITQu4vr4xnSDxMaL",
 }
 
+AZURE_TTS_VOICES: dict[str, tuple[str, str]] = {
+    "male_1": ("uk-UA-OstapNeural", "+0%"),
+    "male_2": ("uk-UA-OstapNeural", "-8%"),
+    "female_1": ("uk-UA-PolinaNeural", "+0%"),
+    "female_2": ("uk-UA-PolinaNeural", "-8%"),
+    "male": ("uk-UA-OstapNeural", "+0%"),
+    "female": ("uk-UA-PolinaNeural", "+0%"),
+}
+
+GCLOUD_TTS_VOICES: dict[str, tuple[str, float]] = {
+    "male_1": ("uk-UA-Wavenet-A", -4.0),
+    "male_2": ("uk-UA-Wavenet-A", -2.0),
+    "female_1": ("uk-UA-Wavenet-A", 0.0),
+    "female_2": ("uk-UA-Wavenet-A", -1.5),
+    "male": ("uk-UA-Wavenet-A", -4.0),
+    "female": ("uk-UA-Wavenet-A", 0.0),
+}
+
 
 @dataclass
 class Segment:
@@ -191,6 +211,8 @@ class DubbingConfig:
         "edge_male",
         "edge_female",
         "gemini_tts",
+        "azure_tts",
+        "gcloud_tts",
         "openai_tts",
         "elevenlabs_tts",
     ] = "holos_auto_clone"

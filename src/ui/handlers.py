@@ -224,7 +224,7 @@ def _toggle_provider_panels(backend_label: str, voice_label: str):
     show_gemini = (backend == "gemini") or (voice == "gemini_tts")
     show_ollama = backend == "local_ollama"
     show_openai_llm = backend == "openai_compatible"
-    show_cloud_tts = voice in ("openai_tts", "elevenlabs_tts")
+    show_cloud_tts = voice in ("openai_tts", "elevenlabs_tts", "azure_tts", "gcloud_tts")
     show_auto_clone_tip = voice == "holos_auto_clone"
     show_holos_studio = voice in ("holos_auto", "holos_male", "holos_female")
     show_holos_clone_upload = voice == "holos_clone"
@@ -405,9 +405,9 @@ def process_video_stream(
         )
 
     eff_tts_key = (tts_key or "").strip() or os.environ.get("TTS_API_KEY", "").strip()
-    if voice in ("openai_tts", "elevenlabs_tts") and not eff_tts_key:
+    if voice in ("openai_tts", "elevenlabs_tts", "azure_tts", "gcloud_tts") and not eff_tts_key:
         raise gr.Error(
-            "Для хмарної озвучки (OpenAI TTS / ElevenLabs) введіть TTS API-ключ "
+            "Для обраної хмарної озвучки (Azure / Google Cloud / OpenAI / ElevenLabs) введіть TTS API-ключ "
             "або перемкніть озвучку на локальний HolosTTS."
         )
 

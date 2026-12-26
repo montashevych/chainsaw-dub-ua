@@ -20,7 +20,7 @@
   - **HolosTTS (StyleTTS2 v2)** — 27 студійних українських голосів (16 чоловічих, 11 жіночих).
   - Розподіл до **4 ролей персонажів** (`Чол. 1`, `Чол. 2`, `Жін. 1`, `Жін. 2`).
   - Режим **автоклонування** (із пропуском логотипу студії `clone_skip_seconds`) та клонування з власного аудіозразка.
-  - Альтернативи: **Edge TTS** (`Остап` / `Поліна`), **Google Gemini TTS** (4 ролі), **OpenAI TTS API** (4 ролі) та **ElevenLabs TTS API** (4 ролі).
+  - Альтернативи: **Edge TTS** (`Остап` / `Поліна`), **Azure AI Speech TTS** (`500K chars/mo` free), **Google Cloud TTS** (`1M chars/mo` free WaveNet), **Google Gemini TTS** (4 ролі), **OpenAI TTS API** (4 ролі) та **ElevenLabs TTS API** (4 ролі).
 - **Чистий фон / саундтрек:** опційне відділення голосу від музики та ефектів через **Meta Demucs (`htdemucs`)** на CUDA.
 - **3-вкладковий Gradio UI:**
   1. **Студія перекладу** — повний запуск (прямий шлях до великих файлів без копіювання, вибір тривалості тесту `60–300 с`, регулятори гучності озвучки й фону, єдиний прогрес-бар, живий лог і панель стану GPU).
@@ -106,7 +106,7 @@ video-dub-ua/
 │   │   ├── holos.py         # HolosTTS (StyleTTS2 v2), 27 голосів, автоклонування
 │   │   ├── edge.py          # Microsoft Edge TTS
 │   │   ├── gemini.py        # Google Gemini TTS (4 ролі)
-│   │   └── cloud_api.py     # OpenAI TTS та ElevenLabs TTS
+│   │   └── cloud_api.py     # Azure AI Speech, Google Cloud, OpenAI та ElevenLabs TTS
 │   └── ui/                  # Модульний Gradio-інтерфейс
 │       ├── styles.py        # CSS, прогрес-бар, картки статусу й GPU-телеметрії
 │       ├── handlers.py      # Обробники подій, пресети, стрімінг логів

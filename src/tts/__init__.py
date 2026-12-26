@@ -79,6 +79,28 @@ def synthesize_segments(
             log=log,
             progress_cb=progress_cb,
         )
+    elif voice_mode == "azure_tts":
+        from src.tts.cloud_api import _synthesize_azure_tts_all
+
+        _synthesize_azure_tts_all(
+            segments=segments,
+            api_url=tts_api_url,
+            api_key=tts_api_key,
+            work_dir=work_dir,
+            log=log,
+            progress_cb=progress_cb,
+        )
+    elif voice_mode == "gcloud_tts":
+        from src.tts.cloud_api import _synthesize_gcloud_tts_all
+
+        _synthesize_gcloud_tts_all(
+            segments=segments,
+            api_key=tts_api_key,
+            model=tts_api_model,
+            work_dir=work_dir,
+            log=log,
+            progress_cb=progress_cb,
+        )
     elif voice_mode == "openai_tts":
         from src.tts.cloud_api import _synthesize_openai_tts_all
 

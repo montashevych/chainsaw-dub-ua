@@ -177,20 +177,20 @@ def build_studio_tab(
                     with gr.Group(visible=False) as cloud_tts_panel:
                         with gr.Row():
                             tts_key_input = gr.Textbox(
-                                label="TTS API-ключ (OpenAI або ElevenLabs)",
+                                label="TTS API-ключ (OpenAI / ElevenLabs / Azure / Google Cloud)",
                                 value=saved_tts_key,
-                                placeholder="sk-... або ElevenLabs API key",
+                                placeholder="API key...",
                                 type="password",
                                 scale=3,
                             )
                             tts_model_input = gr.Textbox(
-                                label="TTS модель",
+                                label="TTS модель / голос (опційно)",
                                 value="gpt-4o-mini-tts",
-                                placeholder="gpt-4o-mini-tts / tts-1 / eleven_multilingual_v2",
+                                placeholder="gpt-4o-mini-tts / eleven_multilingual_v2 / uk-UA-Wavenet-A",
                                 scale=2,
                             )
                         tts_url_input = gr.Textbox(
-                            label="TTS Base URL (для OpenAI-сумісного TTS; для ElevenLabs ігнорується)",
+                            label="TTS Base URL (OpenAI) або регіон Azure (напр. westeurope, eastus, polandcentral)",
                             value="https://api.openai.com/v1",
                         )
 
