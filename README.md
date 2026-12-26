@@ -106,8 +106,7 @@ video-dub-ua/
 │   │   ├── holos.py         # HolosTTS (StyleTTS2 v2), 27 голосів, автоклонування
 │   │   ├── edge.py          # Microsoft Edge TTS
 │   │   ├── gemini.py        # Google Gemini TTS (4 ролі)
-│   │   ├── cloud_api.py     # OpenAI TTS та ElevenLabs TTS
-│   │   └── fish.py          # Опційний Fish Speech 1.5 UA
+│   │   └── cloud_api.py     # OpenAI TTS та ElevenLabs TTS
 │   └── ui/                  # Модульний Gradio-інтерфейс
 │       ├── styles.py        # CSS, прогрес-бар, картки статусу й GPU-телеметрії
 │       ├── handlers.py      # Обробники подій, пресети, стрімінг логів

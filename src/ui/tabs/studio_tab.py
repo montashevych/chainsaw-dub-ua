@@ -211,7 +211,7 @@ def build_studio_tab(
 
                     with gr.Group(visible=False) as holos_studio_panel:
                         gr.Markdown(
-                            "4 голоси персонажів (використовуються для **HolosTTS** та як чисті українські еталони для **Fish Speech 1.5 UA**):",
+                            "4 голоси персонажів для **HolosTTS** (офлайн GPU):",
                             elem_classes=["info-callout"],
                         )
                         with gr.Row():

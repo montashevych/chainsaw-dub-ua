@@ -292,7 +292,7 @@ def run_dubbing_pipeline(
         no_vocals_wav = cache_dir / "no_vocals_48k.wav"
 
         needs_demucs = (config.dubbing_mode == "demucs") or (
-            config.voice_mode in ("holos_auto_clone", "fish_auto_clone")
+            config.voice_mode == "holos_auto_clone"
         )
         demucs_cached = _file_has_data(no_vocals_wav) and _file_has_data(vocals_48k)
         need_run_demucs = needs_demucs and not demucs_cached
@@ -437,8 +437,8 @@ def run_dubbing_pipeline(
             )
             _save_segments_checkpoint(trans_ckpt, detected_lang, segments)
 
-        # Free LM Studio VRAM before GPU HolosTTS / Fish Speech stage
-        if config.translation_backend == "local_lmstudio" and config.voice_mode.startswith(("holos_", "fish_")):
+        # Free LM Studio VRAM before GPU HolosTTS stage
+        if config.translation_backend == "local_lmstudio" and config.voice_mode.startswith("holos_"):
             unload_lmstudio_models(log=emit)
 
         srt_uk_path: Path | None = None
@@ -599,11 +599,11 @@ def redub_existing_job(
         cached_vocals = cache_dir / "vocals_48k.wav"
         cached_no_vocals = cache_dir / "no_vocals_48k.wav"
         needs_demucs = (dubbing_mode == "demucs") or (
-            voice_mode in ("holos_auto_clone", "fish_auto_clone")
+            voice_mode == "holos_auto_clone"
         )
         if needs_demucs:
             if cached_no_vocals.exists() and (
-                voice_mode not in ("holos_auto_clone", "fish_auto_clone") or cached_vocals.exists()
+                voice_mode != "holos_auto_clone" or cached_vocals.exists()
             ):
                 emit("Використано кешовані доріжки Demucs — 0 с очікування!")
             else:

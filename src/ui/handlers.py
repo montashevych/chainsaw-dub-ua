@@ -225,9 +225,9 @@ def _toggle_provider_panels(backend_label: str, voice_label: str):
     show_ollama = backend == "local_ollama"
     show_openai_llm = backend == "openai_compatible"
     show_cloud_tts = voice in ("openai_tts", "elevenlabs_tts")
-    show_auto_clone_tip = voice in ("holos_auto_clone", "fish_auto_clone")
-    show_holos_studio = voice in ("holos_auto", "holos_male", "holos_female", "fish_cast")
-    show_holos_clone_upload = voice in ("holos_clone", "fish_clone")
+    show_auto_clone_tip = voice == "holos_auto_clone"
+    show_holos_studio = voice in ("holos_auto", "holos_male", "holos_female")
+    show_holos_clone_upload = voice == "holos_clone"
     return (
         gr.update(visible=show_lmstudio),
         gr.update(visible=show_gemini),
@@ -418,7 +418,7 @@ def process_video_stream(
             "або перемкніть розпізнавання на локальний GPU (faster-whisper)."
         )
 
-    if voice in ("holos_clone", "fish_clone") and not holos_clone_audio:
+    if voice == "holos_clone" and not holos_clone_audio:
         raise gr.Error("Для режиму клонування з власного зразка завантажте 5–15 с чистого аудіо.")
 
     if save_key:

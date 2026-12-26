@@ -68,23 +68,6 @@ def synthesize_segments(
             log=log,
             progress_cb=progress_cb,
         )
-    elif voice_mode.startswith("fish_"):
-        from src.tts.fish import _synthesize_fish_all
-
-        _synthesize_fish_all(
-            segments=segments,
-            voice_mode=voice_mode,
-            work_dir=work_dir,
-            male_voice=holos_male_voice,
-            male2_voice=holos_male2_voice,
-            female_voice=holos_female_voice,
-            female2_voice=holos_female2_voice,
-            clone_audio_path=holos_clone_audio,
-            actor_source_wav=actor_source_wav,
-            clone_skip_seconds=clone_skip_seconds,
-            log=log,
-            progress_cb=progress_cb,
-        )
     elif voice_mode == "gemini_tts":
         from src.tts.gemini import _synthesize_gemini_tts_all
 
