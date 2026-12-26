@@ -1,0 +1,24 @@
+# PyTorch with CUDA 12.8 for RTX 5070 (Blackwell sm_120) is installed separately via:
+# pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
+
+faster-whisper>=1.1.0
+nvidia-cublas-cu12
+nvidia-cudnn-cu12
+google-genai>=1.15.0
+edge-tts>=7.0.0
+demucs>=4.0.1
+gradio>=5.0.0
+numpy>=1.26.0
+scipy>=1.13.0
+soundfile>=0.12.1
+pydantic>=2.7.0
+python-dotenv>=1.0.1
+static-ffmpeg>=2.7
+transformers>=4.46.0
+sentencepiece>=0.2.0
+accelerate>=1.0.0
+holos-tts>=0.3
+git+https://github.com/patriotyk/ukrainian-word-stress.git
+git+https://github.com/patriotyk/ipa-uk.git
+# Optional: Fish Speech 1.5 Ukrainian (omitted by default to avoid pydantic/numpy downgrades)
+# fish_speech_lib
