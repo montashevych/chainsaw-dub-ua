@@ -20,8 +20,9 @@
   - **HolosTTS (StyleTTS2 v2)** — 27 студійних українських голосів (16 чоловічих, 11 жіночих).
   - Розподіл до **4 ролей персонажів** (`Чол. 1`, `Чол. 2`, `Жін. 1`, `Жін. 2`).
   - Режим **автоклонування** (із пропуском логотипу студії `clone_skip_seconds`) та клонування з власного аудіозразка.
-  - Альтернативи: **Edge TTS** (`Остап` / `Поліна`), **Azure AI Speech TTS** (`500K chars/mo` free), **Google Cloud TTS** (`1M chars/mo` free WaveNet), **Google Gemini TTS** (4 ролі), **OpenAI TTS API** (4 ролі) та **ElevenLabs TTS API** (4 ролі).
-- **Чистий фон / саундтрек:** опційне відділення голосу від музики та ефектів через **Meta Demucs (`htdemucs`)** на CUDA.
+  - Альтернативи: **Edge TTS** (`Остап` / `Поліна`), **Azure AI Speech TTS** (`500K chars/mo` free), **Google Cloud TTS** (`1M chars/mo` free WaveNet), **Google Gemini TTS** (4 ролі), **OpenAI TTS API** (4 ролі) та **ElevenLabs TTS API** (автопідбір `premade`-голосів, 4 ролі).
+- **Чистий фон / саундтрек:** опційне **потокове** відділення голосу від музики та ефектів через **Meta Demucs (`htdemucs`)** на CUDA (частинами по 5 хв — низьке споживання VRAM навіть на 2–3-годинних фільмах).
+- **Автоматичні чекпоінти та продовження (resume):** усі етапи (`audio_48k.wav`, Demucs, Whisper та кожен пакет перекладу) зберігаються в `_cache/`, тому при збої або скасуванні обробка продовжується з місця зупинки (плюс авто-поділ проблемних JSON-пакетів у LM Studio).
 - **3-вкладковий Gradio UI:**
   1. **Студія перекладу** — повний запуск (прямий шлях до великих файлів без копіювання, вибір тривалості тесту `60–300 с`, регулятори гучності озвучки й фону, єдиний прогрес-бар, живий лог і панель стану GPU).
   2. **Редактор і швидка переозвучка** — правка реплік/наголосів (`+`), зміна голосів і миттєва перезбірка з кешу без повторного Whisper/Demucs.
@@ -37,7 +38,7 @@ flowchart LR
     B --> C["Demucs GPU (опційно)"]
     B --> D["ASR: Silero VAD + faster-whisper / Groq·OpenAI API"]
     D --> E["Переклад і ролі (LM Studio / NLLB / Ollama / Gemini / OpenAI-API)"]
-    E --> F["TTS (HolosTTS / Edge / Gemini / OpenAI / ElevenLabs)"]
+    E --> F["TTS (HolosTTS / Edge / Azure / GCloud / Gemini / OpenAI / ElevenLabs)"]
     C --> G["Float32 Mixer (ducking + limiter)"]
     F --> G
     G --> H["FFmpeg (-c:v copy) + .srt"]
@@ -58,8 +59,8 @@ flowchart LR
 ## Швидкий старт
 
 ```bash
-git clone https://github.com/<your-username>/video-dub-ua.git
-cd video-dub-ua
+git clone https://github.com/montashevych/chainsaw-dub-ua.git
+cd chainsaw-dub-ua
 ```
 
 1. Двічі клікніть **`install.bat`** — скрипт створить `.venv`, встановить PyTorch CUDA 12.8 та всі залежності з `requirements.txt`.
@@ -81,7 +82,7 @@ python -m venv .venv
 ## Структура проєкту
 
 ```text
-video-dub-ua/
+chainsaw-dub-ua/
 ├── app.py                   # Тонка точка входу (bootstrap + запуск Gradio)
 ├── src/
 │   ├── config.py            # Шляхи, .cache/, .env-хелпер, Windows WMI bypass, очистка VRAM
