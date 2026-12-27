@@ -128,11 +128,11 @@ OPENAI_TTS_VOICES = {
 }
 
 ELEVENLABS_TTS_VOICES = {
-    "male_1": "pNInz6obpgDQGcFmaJgB",
-    "male_2": "TxGEqnHWrfWFTfGW9XjX",
-    "female_1": "EXAVITQu4vr4xnSDxMaL",
-    "female_2": "21m00Tcm4TlvDq8ikWAM",
-    "male": "pNInz6obpgDQGcFmaJgB",
+    "male_1": "JBFqnCBsd6RMkjVDRZzb",  # George (premade)
+    "male_2": "IKne3meq5aSn9XLyUdCD",  # Charlie (premade)
+    "female_1": "EXAVITQu4vr4xnSDxMaL",  # Sarah (premade)
+    "female_2": "FGY2WhTYpPnrIDTdsKH5",  # Laura (premade)
+    "male": "JBFqnCBsd6RMkjVDRZzb",
     "female": "EXAVITQu4vr4xnSDxMaL",
 }
 

@@ -314,6 +314,66 @@ def _synthesize_openai_tts_all(
             progress_cb(idx / total)
 
 
+def _resolve_elevenlabs_voices(api_key: str, emit: Callable[[str], None]) -> dict[str, str]:
+    """Fetch usable premade/cloned voices from the user's ElevenLabs account (avoids Free-tier 402)."""
+    fallback = dict(ELEVENLABS_TTS_VOICES)
+    try:
+        req = urllib.request.Request(
+            "https://api.elevenlabs.io/v1/voices",
+            headers={"xi-api-key": api_key, "Accept": "application/json"},
+            method="GET",
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        all_voices = [v for v in (data.get("voices") or []) if v.get("voice_id")]
+        usable = [
+            v for v in all_voices
+            if str(v.get("category") or "").lower() in ("premade", "cloned", "generated")
+        ] or all_voices
+        if not usable:
+            return fallback
+
+        def _rank(v: dict) -> int:
+            cat = str(v.get("category") or "").lower()
+            return 0 if cat == "premade" else (1 if cat == "cloned" else 2)
+
+        males = sorted(
+            (v for v in usable if str((v.get("labels") or {}).get("gender") or "").lower() == "male"),
+            key=_rank,
+        )
+        females = sorted(
+            (v for v in usable if str((v.get("labels") or {}).get("gender") or "").lower() == "female"),
+            key=_rank,
+        )
+
+        def _pick(pool: list[dict], idx: int, default_id: str) -> tuple[str, str]:
+            if pool:
+                chosen = pool[idx % len(pool)]
+                return str(chosen["voice_id"]), str(chosen.get("name") or chosen["voice_id"])
+            return default_id, default_id
+
+        m1_id, m1_name = _pick(males, 0, fallback["male_1"])
+        m2_id, m2_name = _pick(males, 1, fallback["male_2"])
+        f1_id, f1_name = _pick(females, 0, fallback["female_1"])
+        f2_id, f2_name = _pick(females, 1, fallback["female_2"])
+
+        emit(
+            f"ElevenLabs голоси (авто з акаунту): "
+            f"Чол. 1={m1_name}, Чол. 2={m2_name}, Жін. 1={f1_name}, Жін. 2={f2_name}"
+        )
+        return {
+            "male_1": m1_id,
+            "male_2": m2_id,
+            "female_1": f1_id,
+            "female_2": f2_id,
+            "male": m1_id,
+            "female": f1_id,
+        }
+    except Exception as exc:
+        emit(f"ElevenLabs: не вдалося отримати список голосів акаунту ({exc}), використовую premade-резерв.")
+        return fallback
+
+
 def _synthesize_elevenlabs_tts_all(
     segments: list[Segment],
     api_key: str,
@@ -336,6 +396,7 @@ def _synthesize_elevenlabs_tts_all(
     chosen_model = (model or "eleven_multilingual_v2").strip()
     if chosen_model.startswith("gpt-") or chosen_model.startswith("tts-"):
         chosen_model = "eleven_multilingual_v2"
+    voice_map = _resolve_elevenlabs_voices(key, emit)
     total = len(segments)
     emit(f"Озвучення {total} реплік через ElevenLabs TTS (модель '{chosen_model}')...")
 
@@ -345,9 +406,9 @@ def _synthesize_elevenlabs_tts_all(
             seg.audio_path = None
             continue
 
-        voice_id = ELEVENLABS_TTS_VOICES.get(
+        voice_id = voice_map.get(
             seg.role,
-            ELEVENLABS_TTS_VOICES.get(seg.gender, ELEVENLABS_TTS_VOICES["male"]),
+            voice_map.get(seg.gender, voice_map["male"]),
         )
         endpoint = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
         out_mp3 = work_dir / f"seg_{seg.id:05d}.mp3"
@@ -386,7 +447,13 @@ def _synthesize_elevenlabs_tts_all(
                     detail = exc.read().decode("utf-8", errors="replace")[:300]
                 except Exception:
                     pass
-                raise RuntimeError(f"Помилка ElevenLabs TTS (HTTP {exc.code}): {detail or exc}") from exc
+                hint = (
+                    "\nПорада: на безкоштовному плані ElevenLabs діє ліміт ~10 000 символів/міс і заборонені бібліотечні голоси. "
+                    "Спробуйте локальний HolosTTS, Edge TTS або Azure AI Speech (500 тис. символів/міс безкоштовно)."
+                    if exc.code == 402
+                    else ""
+                )
+                raise RuntimeError(f"Помилка ElevenLabs TTS (HTTP {exc.code}): {detail or exc}{hint}") from exc
             except Exception as exc:
                 last_err = exc
                 if attempt < 4:
