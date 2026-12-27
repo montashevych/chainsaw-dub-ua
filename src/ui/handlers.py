@@ -535,7 +535,7 @@ def process_video_stream(
         if kind == "log":
             msg = str(payload)
             logs.append(f"[{_format_time(elapsed_s)}] {msg}")
-            print(f"[VideoDub UA] {msg}", flush=True)
+            print(f"[Chainsaw Dub UA] {msg}", flush=True)
         elif kind == "prog":
             frac, desc = payload  # type: ignore[misc]
             current_pct = max(0, min(100, int(frac * 100)))
@@ -749,7 +749,7 @@ def run_redub_from_editor(
 
     def add_log(msg: str) -> None:
         logs.append(msg)
-        print(f"[VideoDub UA ReDub] {msg}", flush=True)
+        print(f"[Chainsaw Dub UA ReDub] {msg}", flush=True)
 
     result = redub_existing_job(
         job_dir=jdir,

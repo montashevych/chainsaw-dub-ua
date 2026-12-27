@@ -56,5 +56,5 @@ if errorlevel 1 (
 
 echo.
 echo Installation complete!
-echo Run start.bat to launch VideoDub UA Studio.
+echo Run start.bat to launch Chainsaw Dub UA.
 pause

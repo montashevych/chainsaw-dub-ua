@@ -112,8 +112,8 @@ def translate_with_openai_compatible(
                 headers={
                     "Content-Type": "application/json",
                     "Authorization": f"Bearer {key}",
-                    "HTTP-Referer": "https://github.com/video-dub-ua",
-                    "X-Title": "VideoDub UA Studio",
+                    "HTTP-Referer": "https://github.com/montashevych/chainsaw-dub-ua",
+                    "X-Title": "Chainsaw Dub UA",
                 },
                 method="POST",
             )

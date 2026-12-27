@@ -1,1 +1,1 @@
-"""Gradio tab builders for VideoDub UA Studio."""
+"""Gradio tab builders for Chainsaw Dub UA."""

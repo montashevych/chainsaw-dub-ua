@@ -35,7 +35,7 @@ from src.ui.tabs.studio_tab import build_studio_tab
 
 
 def build_ui() -> gr.Blocks:
-    """Assemble the 3-tab VideoDub UA Studio interface and wire all Gradio events."""
+    """Assemble the 3-tab Chainsaw Dub UA interface and wire all Gradio events."""
     print("[2/4] Checking LM Studio and Ollama...", flush=True)
     saved_key = os.environ.get("GEMINI_API_KEY", "")
     saved_openai_key = os.environ.get("OPENAI_API_KEY", "")
@@ -46,7 +46,7 @@ def build_ui() -> gr.Blocks:
     print(f"      LM Studio models: {lms_initial_models}", flush=True)
     print("[3/4] Building Studio UI & checking GPU...", flush=True)
 
-    with gr.Blocks(title="VideoDub UA Studio") as demo:
+    with gr.Blocks(title="Chainsaw Dub UA") as demo:
         header_html = gr.HTML(_get_header_html())
         last_job_dir_state = gr.State("")
         last_video_path_state = gr.State("")

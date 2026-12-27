@@ -229,7 +229,7 @@ def _get_header_html() -> str:
 
     return f"""
     <div class="hero-card">
-      <h1>VideoDub UA Studio</h1>
+      <h1>Chainsaw Dub UA</h1>
       <div class="hero-sub">Локальний AI-дубляж відео українською (Японська · Корейська · Тайська · Англійська → Українська) зі збереженням тембрів акторів і без втрати якості відео.</div>
       <div class="badge-row">
         {gpu_badge}

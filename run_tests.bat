@@ -10,7 +10,7 @@ set "TEMP=%~dp0.cache\tmp"
 set "TMP=%~dp0.cache\tmp"
 set "HF_HUB_DISABLE_SYMLINKS_WARNING=1"
 
-echo Running VideoDub UA verification in %~dp0 ...
+echo Running Chainsaw Dub UA verification in %~dp0 ...
 ".venv\Scripts\python.exe" -u "scripts\verify_setup.py"
 echo.
 echo Done!

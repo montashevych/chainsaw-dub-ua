@@ -23,7 +23,7 @@ set "TMP=%~dp0.cache\tmp"
 set "HF_HUB_DISABLE_SYMLINKS_WARNING=1"
 set "GRADIO_ANALYTICS_ENABLED=False"
 
-echo Starting VideoDub UA Studio...
+echo Starting Chainsaw Dub UA...
 echo Cache dir: %~dp0.cache
 ".venv\Scripts\python.exe" -u app.py
 pause

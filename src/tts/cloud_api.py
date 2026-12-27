@@ -91,7 +91,7 @@ def _synthesize_azure_tts_all(
                     "Ocp-Apim-Subscription-Key": key,
                     "Content-Type": "application/ssml+xml",
                     "X-Microsoft-OutputFormat": "riff-24khz-16bit-mono-pcm",
-                    "User-Agent": "VideoDubUA",
+                    "User-Agent": "ChainsawDubUA",
                 },
                 method="POST",
             )
